@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tawakkal Hind Family Restaurant | Royal North Indian Dining in Bhusawal</title>
+<meta name="description" content="Experience royal North Indian dining at Tawakkal Hind Family Restaurant, Bhusawal. AC family dining, authentic flavours, and unmatched hospitality.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TAWAKKAL HIND — DESIGN TOKENS
+   Signature element: the "Jharokha Frame" — an ornamental
+   arched window-frame (drawn in pure CSS/SVG) that echoes the
+   sandstone jharokha windows of North Indian havelis. It wraps
+   the hero portrait area and reappears, quietly, as the section
+   divider motif throughout the page.
+   ============================================================ */
+:root{
+  --gold:        #D4AF37;
+  --gold-bright: #F1D27A;
+  --wine:        #5B0E2D;
+  --wine-deep:   #370919;
+  --choco:       #1A0F0D;
+  --choco-deep:  #120A08;
+  --cream:       #FDFBF7;
+  --cream-dim:   #E8DFCF;
+
+  --display: 'Cinzel', serif;
+  --body: 'Poppins', sans-serif;
+
+  --container: 1180px;
+  --radius: 4px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--choco);
+  color:var(--cream-dim);
+  font-family:var(--body);
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;color:var(--cream);letter-spacing:0.02em;}
+
+.eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--body);
+  font-size:0.78rem;
+  letter-spacing:0.32em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+.eyebrow::before, .eyebrow.center::after{
+  content:"";
+  width:34px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.eyebrow.center{justify-content:center;}
+.eyebrow.center::after{background:linear-gradient(90deg,var(--gold),transparent);}
+
+.section-title{
+  font-size:clamp(2rem, 4vw, 3rem);
+  margin-bottom:20px;
+}
+.section-head{
+  text-align:center;
+  max-width:640px;
+  margin:0 auto 64px;
+}
+.section-lede{
+  color:var(--cream-dim);
+  font-weight:300;
+  font-size:1.02rem;
+}
+
+section{position:relative;padding:110px 0;}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--gold-bright);
+  outline-offset:3px;
+}
+
+/* ---------- ornamental divider (signature motif, reused) --------- */
+.jali-divider{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  padding:6px 0 0;
+}
+.jali-divider svg{width:120px;height:28px;opacity:0.85;}
+.jali-divider .line{
+  height:1px;width:min(220px, 20vw);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ============ HEADER / NAV ============ */
+header{
+  position:fixed; top:0; left:0; right:0;
+  z-index:1000;
+  background:rgba(18,10,8,0.55);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid rgba(212,175,55,0.16);
+  transition:background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+  padding:18px 0;
+}
+header.scrolled{
+  background:rgba(18,10,8,0.92);
+  padding:10px 0;
+  border-color:rgba(212,175,55,0.32);
+}
+.nav-wrap{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:var(--display);
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--cream);
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+}
+.logo span{
+  font-family:var(--body);
+  font-size:0.58rem;
+  letter-spacing:0.38em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-top:6px;
+  font-weight:500;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:44px;
+}
+.nav-links a{
+  font-size:0.86rem;
+  letter-spacing:0.05em;
+  color:var(--cream-dim);
+  position:relative;
+  padding:4px 0;
+  transition:color 0.3s ease;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute; left:0; bottom:-2px;
+  width:0; height:1px;
+  background:var(--gold);
+  transition:width 0.3s ease;
+}
+.nav-links a:hover{color:var(--gold-bright);}
+.nav-links a:hover::after{width:100%;}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 30px;
+  font-size:0.8rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-weight:600;
+  border-radius:2px;
+  transition:transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, background 0.35s ease, color .35s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold) 60%, #A9812C);
+  color:var(--choco-deep);
+  box-shadow:0 8px 24px -8px rgba(212,175,55,0.55);
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 30px -8px rgba(212,175,55,0.7);}
+.btn-outline{
+  border:1px solid var(--gold);
+  color:var(--cream);
+  background:transparent;
+}
+.btn-outline:hover{background:rgba(212,175,55,0.12); transform:translateY(-2px);}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  z-index:1100;
+  padding:6px;
+}
+.hamburger span{
+  width:26px;height:2px;background:var(--gold);
+  transition:transform 0.35s ease, opacity 0.35s ease;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  padding-top:140px;
+  padding-bottom:80px;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(212,175,55,0.14), transparent 55%),
+    radial-gradient(ellipse at 85% 30%, rgba(91,14,45,0.35), transparent 60%),
+    linear-gradient(180deg, var(--choco-deep), var(--choco) 60%);
+  overflow:hidden;
+}
+.hero::before{
+  /* faint wood-grain / texture wash */
+  content:"";
+  position:absolute; inset:0;
+  background-image:repeating-linear-gradient(115deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 7px);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:60px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.hero h1{
+  font-size:clamp(2.5rem, 5.4vw, 4.1rem);
+  line-height:1.12;
+  margin-bottom:26px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--gold-bright);
+  background:linear-gradient(120deg,var(--gold-bright),var(--gold) 55%,#C79A3E);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p.lede{
+  font-size:1.12rem;
+  color:var(--cream-dim);
+  max-width:480px;
+  margin-bottom:40px;
+}
+.hero-ctas{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:56px;}
+.hero-meta{
+  display:flex;
+  gap:36px;
+  flex-wrap:wrap;
+}
+.hero-meta div{border-left:1px solid rgba(212,175,55,0.35); padding-left:16px;}
+.hero-meta strong{display:block;font-family:var(--display);color:var(--gold-bright);font-size:1.4rem;}
+.hero-meta span{font-size:0.76rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--cream-dim);}
+
+/* Jharokha frame — signature visual, wraps the hero image */
+.jharokha{
+  position:relative;
+  aspect-ratio:4/5;
+  border-radius:220px 220px 8px 8px;
+  overflow:hidden;
+  isolation:isolate;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,0.7);
+}
+.jharokha img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.05) contrast(1.03);
+}
+.jharokha::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:220px 220px 8px 8px;
+  border:10px solid var(--choco);
+  box-shadow:
+    inset 0 0 0 2px rgba(212,175,55,0.75),
+    inset 0 0 60px rgba(0,0,0,0.55);
+  pointer-events:none;
+}
+.jharokha .glow{
+  position:absolute; inset:-30%;
+  background:radial-gradient(circle at 50% 0%, rgba(241,210,122,0.35), transparent 60%);
+  z-index:3;
+  mix-blend-mode:screen;
+  animation:flicker 6s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes flicker{
+  0%,100%{opacity:0.7;}
+  45%{opacity:1;}
+  50%{opacity:0.55;}
+  78%{opacity:0.92;}
+}
+.jharokha-caption{
+  position:absolute; bottom:22px; left:0; right:0;
+  text-align:center;
+  z-index:4;
+  font-family:var(--display);
+  color:var(--cream);
+  font-size:0.85rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:28px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--gold);
+  opacity:0.8;
+  z-index:3;
+}
+.scroll-cue .dot{
+  width:1px;height:34px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+  animation:cueMove 2.2s ease-in-out infinite;
+}
+@keyframes cueMove{0%{opacity:0;}30%{opacity:1;}100%{opacity:0; transform:translateY(10px);}}
+
+/* ============ ABOUT ============ */
+.about{background:var(--choco);}
+.about-grid{
+  display:grid;
+  grid-template-columns:0.85fr 1.15fr;
+  gap:70px;
+  align-items:center;
+}
+.about-frame{
+  position:relative;
+  border-radius:6px;
+  overflow:hidden;
+}
+.about-frame img{aspect-ratio:1/1.05; object-fit:cover;}
+.about-frame::before{
+  content:"";
+  position:absolute; inset:14px;
+  border:1px solid rgba(212,175,55,0.55);
+  pointer-events:none;
+}
+.about-copy p{margin-bottom:20px; color:var(--cream-dim);}
+.about-copy p:first-of-type{
+  font-family:var(--display);
+  font-size:1.3rem;
+  color:var(--cream);
+  line-height:1.5;
+  font-weight:600;
+}
+.about-stats{
+  display:flex;
+  gap:40px;
+  margin-top:36px;
+  flex-wrap:wrap;
+}
+.about-stats div strong{
+  font-family:var(--display);
+  font-size:2rem;
+  color:var(--gold-bright);
+  display:block;
+}
+.about-stats div span{font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase;}
+
+/* ============ HIGHLIGHTS ============ */
+.highlights{
+  background:linear-gradient(180deg, var(--wine-deep), var(--choco-deep));
+  position:relative;
+}
+.highlights::before,.highlights::after{
+  content:"";
+  position:absolute; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.5;
+}
+.highlights::before{top:0;} .highlights::after{bottom:0;}
+.highlight-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:rgba(212,175,55,0.18);
+  border:1px solid rgba(212,175,55,0.18);
+}
+.highlight-card{
+  background:var(--choco-deep);
+  padding:48px 30px;
+  text-align:center;
+  transition:background 0.35s ease, transform 0.35s ease;
+}
+.highlight-card:hover{background:rgba(91,14,45,0.4); transform:translateY(-4px);}
+.highlight-icon{
+  width:56px;height:56px;
+  margin:0 auto 22px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  color:var(--gold-bright);
+}
+.highlight-icon svg{width:26px;height:26px;}
+.highlight-card h3{font-size:1.05rem; margin-bottom:10px; letter-spacing:0.02em;}
+.highlight-card p{font-size:0.88rem; color:var(--cream-dim);}
+
+/* ============ MENU ============ */
+.menu{background:var(--choco);}
+.menu-tabs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:56px;
+}
+.menu-tab{
+  padding:11px 26px;
+  font-size:0.78rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--cream-dim);
+  border:1px solid rgba(212,175,55,0.35);
+  border-radius:30px;
+  transition:all 0.3s ease;
+}
+.menu-tab:hover{border-color:var(--gold); color:var(--cream);}
+.menu-tab.active{
+  background:var(--gold);
+  color:var(--choco-deep);
+  border-color:var(--gold);
+  font-weight:600;
+}
+.menu-panel{
+  display:none;
+  grid-template-columns:repeat(2,1fr);
+  gap:0 60px;
+}
+.menu-panel.active{display:grid; animation:fadeUp 0.5s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+.menu-item{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:20px 0;
+  border-bottom:1px dashed rgba(212,175,55,0.25);
+}
+.menu-item-img{
+  width:78px; height:78px; flex:0 0 78px;
+  border-radius:10px; overflow:hidden;
+  border:1px solid rgba(212,175,55,0.35);
+}
+.menu-item-img img{width:100%; height:100%; object-fit:cover;}
+.menu-item-body{flex:1; display:flex; justify-content:space-between; align-items:flex-start; gap:14px;}
+.menu-item-name{
+  font-family:var(--display);
+  font-size:1.05rem;
+  color:var(--cream);
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+}
+.menu-item-name .veg, .menu-item-name .nonveg{
+  display:inline-block;
+  width:11px;height:11px;
+  border:1.4px solid #4CAF50;
+  border-radius:2px;
+  margin-right:9px;
+  position:relative;
+  vertical-align:middle;
+  flex:0 0 auto;
+}
+.menu-item-name .veg::after{
+  content:"";
+  position:absolute; inset:2px;
+  background:#4CAF50; border-radius:50%;
+}
+.menu-item-name .nonveg{border-color:#C0392B;}
+.menu-item-name .nonveg::after{
+  content:"";
+  position:absolute; left:50%; top:50%;
+  width:7px; height:7px;
+  background:#C0392B;
+  transform:translate(-50%,-46%);
+  clip-path:polygon(50% 0%, 0% 100%, 100% 100%);
+}
+.menu-item-desc{font-size:0.83rem; color:var(--cream-dim); max-width:280px;}
+.menu-item-price{
+  font-family:var(--display);
+  color:var(--gold-bright);
+  font-size:1.05rem;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.menu-note{
+  text-align:center;
+  margin-top:48px;
+  font-size:0.85rem;
+  color:var(--cream-dim);
+  font-style:italic;
+}
+
+/* ============ ORDER BANNER ============ */
+.order-banner{
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(212,175,55,0.18), transparent 60%),
+    linear-gradient(120deg, var(--wine-deep), var(--wine) 55%, var(--wine-deep));
+  padding:70px 0;
+  text-align:center;
+}
+.order-banner h2{font-size:clamp(1.7rem,3.4vw,2.4rem); margin-bottom:14px;}
+.order-banner p{color:var(--cream-dim); margin-bottom:34px;}
+.order-banner-ctas{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+
+/* ============ CONTACT ============ */
+.contact{background:var(--choco);}
+.contact-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:60px;
+}
+.contact-card{
+  background:linear-gradient(160deg, rgba(212,175,55,0.06), transparent);
+  border:1px solid rgba(212,175,55,0.24);
+  border-radius:6px;
+  padding:44px;
+}
+.contact-row{
+  display:flex;
+  gap:18px;
+  margin-bottom:30px;
+}
+.contact-row:last-child{margin-bottom:0;}
+.contact-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold-bright);
+}
+.contact-icon svg{width:19px;height:19px;}
+.contact-row h4{font-size:1rem; margin-bottom:6px; color:var(--cream); font-family:var(--body); font-weight:600; letter-spacing:0.02em;}
+.contact-row p, .contact-row a{font-size:0.92rem; color:var(--cream-dim);}
+.contact-row a:hover{color:var(--gold-bright);}
+.map-frame{
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid rgba(212,175,55,0.24);
+  min-height:420px;
+  position:relative;
+}
+.map-frame iframe{width:100%; height:100%; min-height:420px; border:0; filter:grayscale(0.3) sepia(0.15);}
+
+/* ============ FOOTER ============ */
+footer{
+  background:var(--choco-deep);
+  border-top:1px solid rgba(212,175,55,0.18);
+  padding:64px 0 30px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:50px;
+  margin-bottom:50px;
+}
+.footer-brand p{font-size:0.88rem; color:var(--cream-dim); margin-top:16px; max-width:320px;}
+.footer-col h4{
+  font-family:var(--body);
+  font-size:0.78rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:20px;
+  font-weight:600;
+}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col ul li a{font-size:0.9rem; color:var(--cream-dim); transition:color 0.3s;}
+.footer-col ul li a:hover{color:var(--gold-bright);}
+.social-row{display:flex; gap:14px; margin-top:6px;}
+.social-row a{
+  width:38px;height:38px;
+  border:1px solid rgba(212,175,55,0.4);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s ease;
+}
+.social-row a:hover{background:var(--gold); border-color:var(--gold);}
+.social-row a:hover svg{color:var(--choco-deep);}
+.social-row svg{width:16px;height:16px; color:var(--gold-bright);}
+.footer-bottom{
+  border-top:1px solid rgba(212,175,55,0.15);
+  padding-top:26px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:0.78rem;
+  color:rgba(232,223,207,0.55);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr; text-align:center;}
+  .hero p.lede{margin-left:auto; margin-right:auto;}
+  .hero-ctas{justify-content:center;}
+  .hero-meta{justify-content:center;}
+  .hero-meta div{border-left:none; border-top:1px solid rgba(212,175,55,0.35); padding-left:0; padding-top:10px;}
+  .jharokha{max-width:420px; margin:0 auto;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-frame{max-width:420px; margin:0 auto;}
+  .highlight-grid{grid-template-columns:repeat(2,1fr);}
+  .menu-panel{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:760px){
+  .nav-links{
+    position:fixed; top:0; right:0; height:100vh; width:min(78vw,320px);
+    background:var(--choco-deep);
+    border-left:1px solid rgba(212,175,55,0.24);
+    flex-direction:column;
+    justify-content:center;
+    gap:34px;
+    transform:translateX(100%);
+    transition:transform 0.4s cubic-bezier(.2,.8,.2,1);
+    z-index:1050;
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{font-size:1.05rem;}
+  .nav-links .btn{margin-top:10px;}
+  .hamburger{display:flex;}
+  section{padding:80px 0;}
+  .highlight-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr; gap:36px;}
+  .footer-bottom{flex-direction:column; text-align:center;}
+}
+@media (max-width:420px){
+  .container{padding:0 20px;}
+  .hero-ctas{flex-direction:column; width:100%;}
+  .hero-ctas .btn{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">Tawakkal Hind<span>Family Restaurant</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#order" class="btn btn-primary">Order Online</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Bhusawal, Maharashtra</div>
+      <h1>Experience <em>Royal Dining</em><br>in Bhusawal</h1>
+      <p class="lede">Authentic North Indian cuisine, exquisite ambience, and unmatched hospitality — served beneath golden chandeliers, in the warmth of family.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#order" class="btn btn-outline">Order Online</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>11 AM – 11:30 PM</strong><span>Open Daily</span></div>
+        <div><strong>100% AC</strong><span>Family Dining</span></div>
+        <div><strong>4.5★ Rated</strong><span>By Our Guests</span></div>
+      </div>
+    </div>
+    <div class="jharokha">
+      <div class="glow"></div>
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop" alt="Elegant Indian thali served in a richly decorated dining hall">
+      <div class="jharokha-caption">Est. Bhusawal</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="dot"></span></div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow center">A Taste of the House</div>
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-lede">A full spread across North Indian, Tandoori, Indo-Chinese, Continental and Desserts — with both vegetarian (<span style="display:inline-block;width:10px;height:10px;border:1.4px solid #4CAF50;border-radius:2px;vertical-align:middle;position:relative;"><span style="position:absolute;inset:2px;background:#4CAF50;border-radius:50%;"></span></span>) and non-vegetarian (<span style="display:inline-block;width:10px;height:10px;border:1.4px solid #C0392B;border-radius:2px;vertical-align:middle;position:relative;"><span style="position:absolute;left:50%;top:50%;width:6px;height:6px;background:#C0392B;transform:translate(-50%,-46%);clip-path:polygon(50% 0%,0% 100%,100% 100%);"></span></span>) options throughout.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <button class="menu-tab active" data-tab="northindian" role="tab" aria-selected="true">North Indian</button>
+      <button class="menu-tab" data-tab="tandoori" role="tab" aria-selected="false">Tandoori &amp; Starters</button>
+      <button class="menu-tab" data-tab="chinese" role="tab" aria-selected="false">Indo-Chinese</button>
+      <button class="menu-tab" data-tab="fastfood" role="tab" aria-selected="false">Fast Food &amp; Continental</button>
+      <button class="menu-tab" data-tab="desserts" role="tab" aria-selected="false">Desserts &amp; Beverages</button>
+    </div>
+
+    <div class="menu-panel active" id="northindian">
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Tawakkal Special Thali"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Tawakkal Special Thali</div><div class="menu-item-desc">A royal spread of dal, seasonal sabzi, paneer, raita, roti, rice and dessert.</div></div><div class="menu-item-price">₹280</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Paneer Butter Masala"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Paneer Butter Masala</div><div class="menu-item-desc">Cottage cheese simmered in a velvety tomato-cashew gravy.</div></div><div class="menu-item-price">₹240</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Dal Tawakkal"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Dal Tawakkal</div><div class="menu-item-desc">Slow-cooked black lentils, finished with cream and a smoky tempering.</div></div><div class="menu-item-price">₹190</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Shahi Paneer"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Shahi Paneer</div><div class="menu-item-desc">Paneer in a rich, mildly sweet gravy of onion, cashew and cream.</div></div><div class="menu-item-price">₹230</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Malai Kofta"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Malai Kofta</div><div class="menu-item-desc">Soft paneer-potato dumplings in a creamy, lightly spiced curry.</div></div><div class="menu-item-price">₹220</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Butter Chicken"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Butter Chicken</div><div class="menu-item-desc">Tandoori chicken simmered in a buttery, tomato-rich makhani gravy.</div></div><div class="menu-item-price">₹320</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Mutton Rogan Josh"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Mutton Rogan Josh</div><div class="menu-item-desc">Tender mutton braised in an aromatic Kashmiri-style curry.</div></div><div class="menu-item-price">₹340</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=300&auto=format&fit=crop" alt="Chicken Curry"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Home-Style Chicken Curry</div><div class="menu-item-desc">Bone-in chicken slow-cooked in a robust onion-tomato masala.</div></div><div class="menu-item-price">₹280</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="tandoori">
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Masala Papad"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Masala Papad</div><div class="menu-item-desc">Crisp papad topped with onion, tomato, chaat masala and fresh coriander.</div></div><div class="menu-item-price">₹60</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Paneer Tikka"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Paneer Tikka</div><div class="menu-item-desc">Smoky char-grilled cottage cheese marinated in yogurt and house spices.</div></div><div class="menu-item-price">₹220</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Veg Seekh Kebab"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Veg Seekh Kebab</div><div class="menu-item-desc">Mixed vegetable and paneer skewers, grilled over open flame.</div></div><div class="menu-item-price">₹200</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Hara Bhara Kebab"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Hara Bhara Kebab</div><div class="menu-item-desc">Spinach and green pea patties, shallow-fried till golden.</div></div><div class="menu-item-price">₹190</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Chicken Seekh Kebab"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Seekh Kebab</div><div class="menu-item-desc">Minced chicken skewers, hand-spiced and cooked over open flame.</div></div><div class="menu-item-price">₹260</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Tandoori Chicken"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Tandoori Chicken (Half)</div><div class="menu-item-desc">Classic yogurt-marinated chicken, roasted in the tandoor.</div></div><div class="menu-item-price">₹280</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Chicken Tikka"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Tikka</div><div class="menu-item-desc">Boneless chicken chunks marinated and grilled to a smoky finish.</div></div><div class="menu-item-price">₹270</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=300&auto=format&fit=crop" alt="Fish Amritsari"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Fish Amritsari</div><div class="menu-item-desc">Batter-fried fish fillets, spiced in the classic Amritsari style.</div></div><div class="menu-item-price">₹300</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="chinese">
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Veg Manchurian"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Veg Manchurian (Dry)</div><div class="menu-item-desc">Crisp vegetable dumplings tossed in a tangy Indo-Chinese sauce.</div></div><div class="menu-item-price">₹180</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Veg Fried Rice"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Veg Fried Rice</div><div class="menu-item-desc">Wok-tossed rice with fresh vegetables and a light soy seasoning.</div></div><div class="menu-item-price">₹160</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Paneer Chilli"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Paneer Chilli</div><div class="menu-item-desc">Crisp paneer tossed with peppers and onion in a spicy chilli sauce.</div></div><div class="menu-item-price">₹200</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Veg Hakka Noodles"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Veg Hakka Noodles</div><div class="menu-item-desc">Stir-fried noodles with crunchy vegetables and a hint of garlic.</div></div><div class="menu-item-price">₹170</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Chicken Manchurian"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Manchurian</div><div class="menu-item-desc">Fried chicken tossed in a bold, tangy Indo-Chinese sauce.</div></div><div class="menu-item-price">₹230</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Chicken Fried Rice"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Fried Rice</div><div class="menu-item-desc">Wok-tossed rice with tender chicken and light soy seasoning.</div></div><div class="menu-item-price">₹200</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Chilli Chicken"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chilli Chicken</div><div class="menu-item-desc">Crisp chicken tossed with peppers and onion in a spicy chilli sauce.</div></div><div class="menu-item-price">₹240</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=300&auto=format&fit=crop" alt="Chicken Hakka Noodles"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Hakka Noodles</div><div class="menu-item-desc">Stir-fried noodles with tender chicken and a hint of garlic.</div></div><div class="menu-item-price">₹210</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="fastfood">
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Veg Cheese Burger"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Veg Cheese Burger</div><div class="menu-item-desc">Crisp patty, melted cheese and house sauce in a toasted bun.</div></div><div class="menu-item-price">₹110</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Paneer Frankie Roll"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Paneer Frankie Roll</div><div class="menu-item-desc">Spiced paneer and onions rolled in a soft, pan-toasted paratha.</div></div><div class="menu-item-price">₹120</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Cheese Corn Pizza"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Cheese Corn Pizza</div><div class="menu-item-desc">Golden crust topped with sweet corn and a blend of melted cheeses.</div></div><div class="menu-item-price">₹190</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Veg Sandwich"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Grilled Veg Sandwich</div><div class="menu-item-desc">Loaded with fresh vegetables and cheese, grilled till golden.</div></div><div class="menu-item-price">₹100</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Chicken Shawarma Roll"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Shawarma Roll</div><div class="menu-item-desc">Char-grilled chicken, garlic mayo and pickles in a warm flatbread.</div></div><div class="menu-item-price">₹150</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Chicken Burger"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Burger</div><div class="menu-item-desc">Crisp fried chicken patty with lettuce and house mayo in a toasted bun.</div></div><div class="menu-item-price">₹150</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Chicken Pizza"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="nonveg"></span>Chicken Tikka Pizza</div><div class="menu-item-desc">Golden crust loaded with tandoori chicken tikka and extra cheese.</div></div><div class="menu-item-price">₹230</div></div>
+      </div>
+    </div>
+
+    <div class="menu-panel" id="desserts">
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Gulab Jamun"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Gulab Jamun</div><div class="menu-item-desc">Warm milk dumplings soaked in rose-scented sugar syrup.</div></div><div class="menu-item-price">₹80</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Rabri Falooda"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Rabri Falooda</div><div class="menu-item-desc">Chilled vermicelli, rose syrup and thickened saffron milk.</div></div><div class="menu-item-price">₹130</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Kesar Kulfi"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Kesar Kulfi</div><div class="menu-item-desc">Traditional saffron-pistachio frozen milk dessert, on a stick.</div></div><div class="menu-item-price">₹90</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Malai Kulfi"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Malai Kulfi</div><div class="menu-item-desc">Rich, creamy kulfi finished with a scatter of chopped nuts.</div></div><div class="menu-item-price">₹90</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Gajar Halwa"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Gajar Halwa</div><div class="menu-item-desc">Slow-cooked carrot halwa, finished with ghee and roasted nuts.</div></div><div class="menu-item-price">₹110</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Sweet Lassi"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Sweet Lassi</div><div class="menu-item-desc">Thick, chilled yogurt drink, lightly sweetened and topped with cream.</div></div><div class="menu-item-price">₹70</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=300&auto=format&fit=crop" alt="Masala Chaas"></div>
+        <div class="menu-item-body"><div><div class="menu-item-name"><span class="veg"></span>Masala Chaas</div><div class="menu-item-desc">Spiced buttermilk with roasted cumin, mint and curry leaf.</div></div><div class="menu-item-price">₹50</div></div>
+      </div>
+    </div>
+
+    <p class="menu-note">Prices are indicative and may vary. Ask our staff about seasonal thali specials. Menu images shown are for illustration.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-frame">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop" alt="Warm chandelier-lit interior of the restaurant">
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">Our Story</div>
+      <h2 class="section-title">A Palace of Flavour, Built for Family</h2>
+      <p>Step through our doors and into a world where grand chandeliers cast a golden glow over rich wood and warm marble — a dining room built to feel regal, yet welcoming enough for a family Sunday.</p>
+      <p>Every thali at Tawakkal Hind is prepared the way it has always been in North Indian kitchens: slow-cooked, generously spiced, and served with genuine warmth. Our fully air-conditioned hall is designed for comfort in every season, making it a favourite address in Bhusawal for family celebrations, quiet dinners, and everything in between.</p>
+      <div class="about-stats">
+        <div><strong>15+</strong><span>Signature Dishes</span></div>
+        <div><strong>100%</strong><span>Family Friendly</span></div>
+        <div><strong>Daily</strong><span>Fresh Preparations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="jali-divider" aria-hidden="true">
+  <span class="line"></span>
+  <svg viewBox="0 0 120 28" fill="none"><path d="M60 2 L64 12 L60 22 L56 12 Z" stroke="#D4AF37" stroke-width="1"/><circle cx="60" cy="12" r="3" fill="#D4AF37"/><path d="M20 12 H50 M70 12 H100" stroke="#D4AF37" stroke-width="1"/></svg>
+  <span class="line"></span>
+</div>
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section class="highlights" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow center">Why Guests Return</div>
+      <h2 class="section-title">The Tawakkal Hind Experience</h2>
+      <p class="section-lede">Four promises we keep with every guest who walks through our doors.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="highlight-grid">
+      <div class="highlight-card">
+        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20M4 12V8a2 2 0 012-2h12a2 2 0 012 2v4M6 12v6M18 12v6M3 18h18" stroke-linecap="round"/></svg></div>
+        <h3>AC Family Dining</h3>
+        <p>A fully air-conditioned hall designed for comfort, on every visit and every season.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z" stroke-linejoin="round"/></svg></div>
+        <h3>Royal Ambience</h3>
+        <p>Grand chandeliers, warm wood, and gold accents that turn dinner into an occasion.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linejoin="round"/></svg></div>
+        <h3>Fast Delivery</h3>
+        <p>Hot, fresh thalis and starters at your door, quickly, through our delivery partners.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c4-3 8-6.5 8-11a8 8 0 10-16 0c0 4.5 4 8 8 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+        <h3>Authentic Flavours</h3>
+        <p>Traditional recipes, real spice, no shortcuts — the taste of North India, done right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORDER BANNER ================= -->
+<section class="order-banner" id="order">
+  <div class="container">
+    <div class="eyebrow center">Craving It Already?</div>
+    <h2>Get Tawakkal Hind Delivered to Your Door</h2>
+    <p>Order your favourite thali or starters online and have it delivered hot, fresh, and fast.</p>
+    <div class="order-banner-ctas">
+      <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Order on Swiggy</a>
+      <a href="tel:+918180081236" class="btn btn-outline">Call to Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow center">Visit Us</div>
+      <h2 class="section-title">Contact &amp; Location</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s7-7.4 7-13a7 7 0 10-14 0c0 5.6 7 13 7 13z"/><circle cx="12" cy="9" r="2.4"/></svg></div>
+          <div><h4>Address</h4><p>Gandhi Nagar, Gadkari Nagar, Kandari,<br>Bhusawal, Maharashtra 425201</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v4a2 2 0 01-2 2C9.5 21 3 14.5 3 6a2 2 0 012-2z" stroke-linejoin="round"/></svg></div>
+          <div><h4>Phone</h4><p><a href="tel:+918180081236">081800 81236</a></p></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round"/></svg></div>
+          <div><h4>Opening Hours</h4><p>Daily — 11:00 AM to 11:30 PM</p></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=Gandhi+Nagar,+Gadkari+Nagar,+Kandari,+Bhusawal,+Maharashtra+425201&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Tawakkal Hind Family Restaurant location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Tawakkal Hind<span>Family Restaurant</span></a>
+        <p>Royal North Indian dining in the heart of Bhusawal — authentic flavours, warm hospitality, every single day.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h2.7l.4-3.2H13V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1C16 4 15 4 13.9 4 11.6 4 10 5.4 10 7.9v2.9H7.3V14H10v8h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.6 14.3c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.2.8.2.4.9 1.5 2 2.4 1.3 1.2 2.4 1.5 2.8 1.7.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.6z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li><a href="tel:+918180081236">081800 81236</a></li>
+          <li><a href="#contact">Gandhi Nagar, Bhusawal</a></li>
+          <li><a href="#order">Order Online</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Tawakkal Hind Family Restaurant. All rights reserved.</span>
+      <span>Crafted with care in Bhusawal, Maharashtra.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ---- Sticky header state on scroll ----
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => {
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---- Mobile hamburger menu ----
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  const closeMenu = () => {
+    hamburger.classList.remove('open');
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  };
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // ---- Smooth scroll for in-page anchors (with sticky header offset) ----
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId.length < 2) return;
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 90;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // ---- Interactive menu tabs ----
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      panels.forEach(p => p.classList.remove('active'));
+
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---- Footer year ----
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>
